@@ -50,7 +50,7 @@ the published paper.
 
 ## **Flow Chart**
 
-![IMG_BBE81F0F0340-1](https://user-images.githubusercontent.com/65960805/228565964-e3e4eb44-cb8e-4e1a-8456-b0b153b8f108.jpeg)
+![IMG_CD2FBBF4B375-1](https://user-images.githubusercontent.com/65960805/232336089-18165150-9875-4170-a5bd-dd0ea049beb6.jpeg)
 
 ***
 
