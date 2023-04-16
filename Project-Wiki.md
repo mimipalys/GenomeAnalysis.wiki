@@ -38,6 +38,14 @@ elements, .com.).
 systems and genes that are differentially expressed, comparison with the results in
 the published paper.
 
+***
+
+
+## **Data Managment**
+for organising files, I was thinking of separating the files into 3 sections. I will have the main file for the project and when entered into the file I will have 3 folders: data, code, and analysis. The data will house a link to the project file in the genome analysis course directory and other data important to code and analyse. The code folder will have all the codes used in the project such as bash scripts. The analysis will have all the analysis and outputs done to examine the project it self.
+Here's an example of the files:
+<img width="315" alt="Screenshot 2023-04-16 at 9 27 41 PM" src="https://user-images.githubusercontent.com/65960805/232337485-aa8cb498-a6b8-465d-b64f-ee5a779c6713.png">
+
 
 ***
 
