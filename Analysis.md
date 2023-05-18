@@ -1,0 +1,109 @@
+# `Welcome to the GenomeAnalysis Analysis page :)`
+
+***
+
+## **Project Plan**
+
+the structure of the analysis mainly followed the [Flow Chart](https://github.com/mimipalys/GenomeAnalysis/wiki/Project-Wiki#flow-chart) from the project plan. I decided my work into 4 main categories which I followed respectively: Assembly (blue), Illumina (yellow), Sequencing (red), Aligner (green).
+
+I also stored my Analysis results from running the scripts into 2 main section: Genome Assembly, which includes genome assembly, evaluation, annotation, and comparison; and differential expression, which includes quality control, trimmed reads, quality plots, read counts.
+
+***
+## **Assembly**
+### Canu:
+Canu is a de novo whole-genome shotgun (WGS) assembler especially designed for long-read sequencing technologies.
+
+The genomic DNA of the Leptospirillum ferriphilum type strain was sequenced using two PacBio SMRT cells, resulting in raw long read data. We selected the Canu assembler for this analysis due to its ability to perform quality checks and incorporate a trimming step. To initiate the assembly process, we directly utilized the raw reads with the following [command](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/canu.sh), which triggers the Canu pipeline encompassing three phases: correction, trimming, and assembly. The outputs from each step were retained.
+
+the command brakes down into the following:
+
+-p: The -p flag is used to specify the prefix or name of the assembly project. In this case, it is set to "lferriphilum".
+
+-d: The -d flag is used to specify the output directory where the Canu assembly results will be stored. You should replace "$OUTPUT" with the desired path to your output directory.
+
+genomeSize=estimated_size: This option is used to provide an estimate of the genome size to Canu. Replace "estimated_size" with the estimated size of the Leptospirillum ferriphilum genome (I put 2.4m).
+
+-pacbio: This option indicates that the input data is raw PacBio long reads in FASTQ format (aka $INPUT).
+
+
+### evaluation:
+Once the assembly process is completed, it is crucial to evaluate the quality of the assembly to determine if any further reassembly or rechecking is necessary. To accomplish this, several software tools were employed. Initially, QUAST and MUMmerplot were utilized for this purpose. These tools provide comprehensive assessments of assembly quality, including metrics such as contig length, N50, and alignment comparisons.
+
+#### Quast
+QUAST evaluates how good a newly generated genome assembly is. It can work both with and without a reference genome to compare with, and accepts multiple assemblies.click [here](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/quast.sh) to view the command used for Quast. quast.py: This command invokes the QUAST software for performing the evaluation. -R $REF: This option specifies the reference genome file ($REF) to be used for comparison during the evaluation. QUAST will align the assembly against the reference genome for analysis. -o $OUTPUT: This option specifies the output directory ($OUTPUT) where the QUAST evaluation results will be saved. QUAST will generate various files and reports in this directory. --gene-finding: This option enables gene finding during the QUAST analysis. It instructs QUAST to predict genes in the assembly and compare them with the reference genome.
+
+The quast.py will output report.pdf which can be easily interpreted. Couple plots obtained through such file are below:
+
+_**The cumulative length plot**_ demonstrates the similarity in kilobase pairs (kbp) between the contigs obtained from the Canu genome assembly and the reference genome. The plot indicates that the cumulative length of the contigs closely matches that of the reference genome. This similarity implies that the assembly is of high quality, as there are no significant differences in the overall length of the contigs. Therefore, we can conclude that the assembly obtained from Canu is robust and reliable.
+
+<img width="754" alt="Screenshot 2023-05-18 at 6 05 36 AM" src="https://github.com/mimipalys/GenomeAnalysis/assets/65960805/76d351b7-48ba-4da8-b48a-bc9d97ff48a6">
+
+_**The GC content plot**_ reveals a striking similarity in the GC contents between the reference genome and our assembled genome. This close resemblance strongly suggests that the assembly is of high quality. The nearly identical GC contents further support the notion that the assembly we obtained is accurate and reliable.
+
+<img width="754" alt="Screenshot 2023-05-18 at 6 10 58 AM" src="https://github.com/mimipalys/GenomeAnalysis/assets/65960805/c0bdb2fe-946a-4f2f-a2d5-e13f4bb16cc4">
+
+#### MUMmerplot
+
+MUMmerplot is a tool that utilizes the output from mummer, nucmer, or promer (which perform whole-genome alignments) to generate alignment dot-plots. These dot-plots provide a visual comparison of the similarities between two aligned assemblies.
+
+Here are a few additional notes regarding MUMmerplot usage:
+
+When working with datasets that include multiple contigs, it is recommended to use the parameters -R and -Q. These parameters help in distinguishing and delineating the different contigs, making the plot interpretation easier.
+In cases where the assembly consists of numerous contigs, it may be necessary to remove the smaller contigs or concatenate them to improve the readability of the dot-plot.
+By leveraging MUMmerplot, you can generate informative dot-plots that allow for the visual inspection of aligned assemblies, facilitating the identification of similarities and differences between the sequences.
+click [here](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/mumerplot.sh) to view the command used for Quast. 
+Let's break down the code for the mummerplot command and the subsequent gnuplot command:
+1. `mummerplot`: This command invokes the `mummerplot` tool, which is part of the MUMmer suite, for generating alignment dot-plots.
+
+2. `-Q $INPUT`: The `-Q` flag specifies the query input file for the alignment. Here, `$INPUT` refers to the path or file name of the query input, typically an assembled genome or contigs file.
+
+3. `-R $REF`: The `-R` flag specifies the reference input file for the alignment. `$REF` represents the path or file name of the reference input, typically a reference genome or contigs file.
+
+4. `$OUTPUT/lferriphilum.mums`: This parameter represents the path to the MUMs file generated by a previous MUMmer alignment (e.g., `nucmer` or `promer`). The MUMs file contains the alignment information necessary for plotting.
+
+5. `--png --prefix=lferriphilum`: These options specify the output format (`--png`) as a PNG image file and set the output prefix to "lferriphilum". Adjust the prefix as desired.
+
+Once the `mummerplot` command is executed, it will generate the dot-plot image file (e.g., `lferriphilum.png`).
+
+6. `gnuplot lferriphilum.gp`: This command invokes `gnuplot` to generate the dot-plot image using a Gnuplot script file (e.g., `lferriphilum.gp`) generated by `mummerplot`. Gnuplot is responsible for rendering and generating the final dot-plot image based on the provided data.
+
+By running these commands, you will obtain a dot-plot image (in PNG format) that represents the alignment and similarities between the query genome assembly (`$INPUT`) and the reference genome (`$REF`), based on the MUMs file (`$OUTPUT/lferriphilum.mums`).
+
+![lferriphilum](https://github.com/mimipalys/GenomeAnalysis/assets/65960805/554be8b1-0b74-468f-a5c6-9c917a655908)
+
+The plot displays two contigs from the reference genome on the x-axis and two contigs from the genome assembly on the y-axis. Contig 1 from the assembly aligns well and connects fully with the reference, but its unsorted order creates a "leap" in the plot despite the similarities. The lengths of contig 1 differ between the paper and the assembly report, explaining the small representation of contig 2 in the plot due to its shorter length.
+
+### Prokka:
+
+The final step in the DNA assembly process involves annotation using Prokka. After assembling our genome or metagenome, the next task is to predict the genetic elements it contains. To enhance our annotation, it is valuable to associate biological information with the predicted genetic elements, such as their biochemical functions or involvement in specific biological processes. An effective approach is to utilize software pipelines that automate the annotation process by combining multiple programs.
+
+However, it's important to note that while these automated approaches provide a solid starting point, they may contain errors and often require manual curation for thorough analysis.
+
+Prokka is a software pipeline specifically designed for the annotation of prokaryotic genomes. It incorporates various tools to perform both structural and functional annotation, enabling the prediction and identification of genetic elements encoded in the genome.
+
+If you are annotating Archaea, it's crucial to be mindful of the default bacterial annotation setting in Prokka. Make sure to check the "kingdom" option and adjust it accordingly to ensure accurate annotation for Archaea genomes.
+
+By utilizing Prokka, we can streamline the annotation process, combining structural and functional annotation tools, and provide valuable insights into the genetic elements within the assembled genome or metagenome.
+
+the following command is used to run Prokka:
+
+```bash
+prokka --outdir $OUTPUT --prefix prokka_combined $INPUT
+```
+
+Explanation:
+
+- `prokka`: This command invokes the Prokka software for genome annotation.
+
+- `--outdir $OUTPUT`: The `--outdir` option specifies the output directory where the annotation results will be saved. `$OUTPUT` represents the path or directory name where you want to store the output files.
+
+- `--prefix prokka_combined`: The `--prefix` option sets the prefix for the output files. In this case, the prefix is set as "prokka_combined". The output files will have this prefix followed by specific extensions denoting their contents.
+
+- `$INPUT`: This parameter represents the input file containing the assembled prokaryotic genome that you want to annotate. It could be a FASTA file containing the genomic sequence.
+
+When you execute this command, Prokka will perform annotation on the provided input genome, and the annotation results will be saved in the specified output directory (`$OUTPUT`). The output files will have the prefix "prokka_combined" followed by extensions indicating their respective contents (e.g., `.gbk` for the annotated genome in GenBank format).
+
+***
+## **Illumina**
+### Fast QC:
+
