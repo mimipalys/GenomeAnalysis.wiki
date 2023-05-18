@@ -232,4 +232,8 @@ Based on the PCA plot, we can observe a distinct separation between the two cond
 
 <img width="596" alt="Screenshot 2023-05-18 at 12 40 57 AM" src="https://github.com/mimipalys/GenomeAnalysis/assets/65960805/7ee5ddd7-59ae-4f9c-b55c-f2c65c7b4bd6">
 
+***
+## **conclusion**
+The assembly of the Leptospirillum ferriphilum type strain genome was successfully accomplished, aligning well with the available reference genome. The genome annotation revealed the presence of niche-specific genes, as well as essential housekeeping genes. Detailed mapping of metabolic pathways showcased the inclusion of genes involved in nitrogen fixation, biofilm formation, flagellar assembly, and chemotaxis among others. Interestingly, some of these genes were shared with Acidithiobacillus ferrooxidans, indicating a commonality in the iron oxidizer niche. While synteny was highly conserved within strains of the same species, it displayed variations when compared to different species within the same genus.
 
+Furthermore, the transcriptome analysis uncovered significant expression differences between chemostat cultures and bioleaching cultures, particularly in genes associated with motility and biofilm formation. These genes exhibited higher expression levels in bioleaching cultures, suggesting their crucial role in acquiring nutrients when they are not readily available in the surrounding solution.
