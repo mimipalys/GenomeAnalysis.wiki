@@ -104,6 +104,58 @@ Explanation:
 When you execute this command, Prokka will perform annotation on the provided input genome, and the annotation results will be saved in the specified output directory (`$OUTPUT`). The output files will have the prefix "prokka_combined" followed by extensions indicating their respective contents (e.g., `.gbk` for the annotated genome in GenBank format).
 
 ***
-## **Illumina**
-### Fast QC:
+## **Pre Processing and Quality control Reads**
+Before proceeding with any analysis involving sequencing reads, it is important to perform reads quality control. It is not advisable to use the raw data directly, as some reads may have suboptimal quality, potentially leading to errors or artifacts in subsequent analyses. Therefore, the initial and essential step when working with reads is to evaluate the quality of the data.
 
+If the quality assessment reveals inadequacies in the data, such as regions with low quality or lingering adapters, it is recommended to remove those problematic parts from the reads. Subsequently, it is crucial to reassess the quality of the data to ensure that all issues have been effectively addressed and resolved.
+
+By performing thorough reads quality control, you can mitigate potential errors and artifacts, ensuring the reliability of your subsequent analyses.
+
+### Fast QC:
+FastQC is a tool specifically designed to assess the quality of short reads obtained from high-throughput sequencing pipelines. Its main objective is to offer a straightforward and user-friendly approach for quality checking. FastQC achieves this by employing a modular analysis framework that generates a comprehensive report. This report provides a quick overview, allowing you to swiftly identify any potential issues or problems present in your data. By utilizing FastQC, you can gain valuable insights into the quality of your sequencing reads, enabling you to make informed decisions and address any concerns before proceeding with subsequent analyses. we used Fast QC in 2 ways, one before trimming the data and one after.
+
+The provided command demonstrates the usage of FastQC to perform quality control analysis on sequencing data. Let's break down the command:
+
+```bash
+fastqc -t 4 \
+-o $OUTPUT \
+-d $OUTPUT \
+$INPUT
+```
+
+- `fastqc`: This command invokes the FastQC software for quality control analysis of sequencing data.
+
+- `-t 4`: The `-t` option specifies the number of threads or CPU cores to be used for parallel processing. In this case, `4` indicates that FastQC will utilize four threads to expedite the analysis if multiple CPU cores are available.
+
+- `-o $OUTPUT`: The `-o` option defines the output directory where the generated FastQC reports will be saved. `$OUTPUT` represents the path or directory name where you want to store the output files.
+
+- `-d $OUTPUT`: The `-d` option specifies the data directory, which is the location where any temporary files or data generated during the analysis will be stored. Again, `$OUTPUT` denotes the path or directory name you have chosen for this purpose.
+
+- `$INPUT`: This parameter represents the input file(s) or data that you want to analyze using FastQC. It can be one or multiple files, typically in FASTQ format, containing the sequencing reads.
+
+The following plots were obtained using FastQC:
+
+### Forward Strand for ERR2036629
+![forward](https://github.com/mimipalys/GenomeAnalysis/assets/65960805/7276dfb2-a511-4641-ad76-aa95f3e961b4)
+
+### Reverse Strand for ERR2036629
+![reverse](https://github.com/mimipalys/GenomeAnalysis/assets/65960805/566534f7-9f17-44dd-8eaf-d11510f5a56d)
+
+The output of FastQC contains result in HTML format. To collate the results, MultiQC is used. MultiQC combines the plot to a single plot.
+
+### Trimmomatic:
+When working with short-read data, it is crucial to eliminate low-quality base-calls and remove any adapters present in the reads. While some assemblers may handle this step automatically, there are cases where manual intervention is necessary and cannot be avoided. This process can be time-consuming and consume a significant amount of storage space. Therefore, we provide pre-trimmed reads to save you time and storage resources. However, for certain samples, you may still need to perform trimming.
+
+Trimmomatic is a powerful and efficient command-line tool designed for trimming and cropping Illumina (FASTQ) data, as well as removing adapters. Adapters can be problematic depending on the library preparation and intended downstream applications. Trimmomatic offers fast, multi-threaded capabilities, making it a valuable tool in the preprocessing of sequencing data to ensure high-quality and adapter-free reads for subsequent analyses.you can view the trimmomatic code by clicking [here](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/trimmomatic.sh)
+
+After trimming the reads FastQC is run again, this time with the trimmed reads. these are the resulting plots from trimmed FatQC:
+
+### Forward Strand for ERR2036629
+![trimmedforward](https://github.com/mimipalys/GenomeAnalysis/assets/65960805/c7359c50-f7f6-4fd7-88c2-3f5d70d1a93c)
+
+### Reverse Strand for ERR2036629
+![trimmed reverse](https://github.com/mimipalys/GenomeAnalysis/assets/65960805/ee17fe0c-4707-4a73-a481-3cd5fefb9062)
+
+The graph illustrates the presence of adapters in the trimmed reads. It indicates that a significant portion of the adapters has been successfully removed, resulting in only a few remaining sequences. These remaining sequences can be considered negligible in the context of further analysis.
+
+The results demonstrate that the trimming process has effectively enhanced the quality of the reads by eliminating a substantial amount of adapter content. Consequently, the trimmed reads are deemed suitable for subsequent analysis tasks.
