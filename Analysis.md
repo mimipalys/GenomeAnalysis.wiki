@@ -26,10 +26,10 @@ genomeSize=estimated_size: This option is used to provide an estimate of the gen
 -pacbio: This option indicates that the input data is raw PacBio long reads in FASTQ format (aka $INPUT).
 
 
-### evaluation:
+## **Evaluation**
 Once the assembly process is completed, it is crucial to evaluate the quality of the assembly to determine if any further reassembly or rechecking is necessary. To accomplish this, several software tools were employed. Initially, QUAST and MUMmerplot were utilized for this purpose. These tools provide comprehensive assessments of assembly quality, including metrics such as contig length, N50, and alignment comparisons.
 
-#### Quast
+#### Quast:
 QUAST evaluates how good a newly generated genome assembly is. It can work both with and without a reference genome to compare with, and accepts multiple assemblies.click [here](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/quast.sh) to view the command used for Quast. quast.py: This command invokes the QUAST software for performing the evaluation. -R $REF: This option specifies the reference genome file ($REF) to be used for comparison during the evaluation. QUAST will align the assembly against the reference genome for analysis. -o $OUTPUT: This option specifies the output directory ($OUTPUT) where the QUAST evaluation results will be saved. QUAST will generate various files and reports in this directory. --gene-finding: This option enables gene finding during the QUAST analysis. It instructs QUAST to predict genes in the assembly and compare them with the reference genome.
 
 The quast.py will output report.pdf which can be easily interpreted. Couple plots obtained through such file are below:
@@ -42,7 +42,7 @@ _**The GC content plot**_ reveals a striking similarity in the GC contents betwe
 
 <img width="754" alt="Screenshot 2023-05-18 at 6 10 58 AM" src="https://github.com/mimipalys/GenomeAnalysis/assets/65960805/c0bdb2fe-946a-4f2f-a2d5-e13f4bb16cc4">
 
-#### MUMmerplot
+#### MUMmerplot:
 
 MUMmerplot is a tool that utilizes the output from mummer, nucmer, or promer (which perform whole-genome alignments) to generate alignment dot-plots. These dot-plots provide a visual comparison of the similarities between two aligned assemblies.
 
