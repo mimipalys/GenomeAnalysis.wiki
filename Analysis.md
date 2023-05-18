@@ -184,8 +184,52 @@ The analysis shows that the genes are matching with the reverse strand of the L.
 
 
 ***
-## **aligning, counting, and Deferential Expression**
+## **Mapping, Counting, and Deferential Expression**
 ### combining HTseq with BWA and samtools:
 
+Aligning reads to a reference genome is a common task used for purposes such as assessing read coverage, refining assemblies, or investigating differential gene expression, among others. However, it's essential to consider the organism type when selecting appropriate software for this task.When working with read alignment, the choice of software depends on the nature of the organism. BWA (Burrows-Wheeler Aligner) is a versatile package specifically designed for mapping low-divergent sequences to a reference genome, excluding those with an exon-intron structure. It is extensively employed in various laboratory settings to map reads against assembled genomes, catering to diverse objectives.
+
+SAMtools is a powerful toolset for performing post-mapping analyses on alignment files in the SAM format. It offers a range of utilities that enable manipulation of alignments, such as sorting, merging, indexing, and generating alignments in a per-position format. These functionalities allow you to extract specific information and perform various operations on mapping files efficiently.
+
+
+Once RNA reads have been mapped to a reference genome, it becomes crucial to determine the read count mapping to different genomic features, such as genes or specific contigs. This step is essential for examining gene expression levels and conducting differential expression analysis. To facilitate the counting of mapped reads associated with genomic features, we will employ HTSeq, a Python package specifically designed for this purpose. HTSeq offers robust functionality for accurately quantifying the reads that align to various genomic features, enabling comprehensive analysis of gene expression patterns.
+
+to view the code that has all the methods combined click [here](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/htseq.sh)
+
+The given snippet of the command performs the following steps:
+
+`bwa mem -t 5 $CANU $TRIMMED/ERR2036629_trimmed__1P.fastq.gz $TRIMMED/ERR2036629_trimmed__2P.fastq.gz | samtools sort | htseq-count -t CDS -i ID -f bam -s no -r pos - $PROKKA > $OUTPUT/output_2036629.txt`
+
+1. `bwa index $CANU`: This command indexes the reference genome file specified by the variable `$CANU` using BWA (Burrows-Wheeler Aligner), creating an index file required for subsequent mapping.
+
+2. `bwa mem -t 5 $CANU $TRIMMED/ERR2036629_trimmed__1P.fastq.gz $TRIMMED/ERR2036629_trimmed__2P.fastq.gz`: This command uses BWA to align the trimmed paired-end RNA reads (`ERR2036629_trimmed__1P.fastq.gz` and `ERR2036629_trimmed__2P.fastq.gz`) to the indexed reference genome (`$CANU`). The `-t 5` option specifies the number of threads to use during the alignment.
+
+3. `| samtools sort`: The output from the previous command is piped (`|`) to `samtools sort`, which sorts the resulting SAM (Sequence Alignment/Map) file.
+
+4. `| htseq-count -t CDS -i ID -f bam -s no -r pos - $PROKKA > $OUTPUT/output_2036629.txt`: The sorted BAM file from the previous step is piped (`|`) to `htseq-count`, which counts the number of reads aligned to each genomic feature (in this case, CDS - coding sequences). The `-t CDS` option specifies the feature type, `-i ID` specifies the feature ID attribute to be used, `-f bam` specifies the input file format, `-s no` specifies the strand-specificity as non-stranded, `-r pos` specifies the order of SAM/BAM records to be sorted by position, and `$PROKKA` is the annotation file. The resulting read counts are redirected (`>`) to the file `$OUTPUT/output_2036629.txt`.
+
+this command aligns trimmed paired-end RNA reads to a reference genome using BWA, sorts the resulting alignment file using samtools, and then performs read counting on specific genomic features using htseq-count, generating an output file containing the read counts.the code would run 5 times for the 5 different trimmed files.
+
+### DESeq2:
+To compare gene expression between samples, we first count the number of reads that map to each gene. Then, we use DESeq2, an R package, to analyze the differences in gene expression between conditions or groups. DESeq2 helps estimate variance-mean dependence in the read counts and performs statistical tests for detecting differential expression.
+
+when running [DESeq2](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/DESeq2.R) in R and inputed the proper information to run the proper analyses we found the following:
+
+### PlotMA
+In this plot, the blue dots represent significant log fold change values with a p-value greater than 0.05. The plot displays the log2 fold changes relative to the mean of normalized counts for all samples in the DESeqDataSet. Values below the 0 axis indicate downregulation, while values above the 0 axis indicate upregulation. In this case, there were 363 downregulated genes and 368 upregulated genes, irrespective of their respective p-values.
+
+<img width="596" alt="Screenshot 2023-05-18 at 12 40 43 AM" src="https://github.com/mimipalys/GenomeAnalysis/assets/65960805/4d976482-d640-4fbb-9d45-4d140979de0d">
+
+### HeatMap
+A heatmap was created to show how gene expression is affected by the two conditions. The heatmap highlights the top 10 genes with the most significant upregulation and the top 10 genes with the most significant downregulation. Gene names and functions were obtained from earlier annotations (prokka). The data was transformed using the varianceStabilizingTransformation (VST) method for better visualization.
+
+<img width="596" alt="Screenshot 2023-05-18 at 12 40 50 AM" src="https://github.com/mimipalys/GenomeAnalysis/assets/65960805/f60eae3d-4f2d-405a-a9b4-5d2e1217d8c7">
+
+### plotPCA
+A PCA plot is a way to simplify and visualize complex data. It helps us see patterns and relationships by reducing the data's dimensions while keeping the important information. Each point on the plot represents a data point, like a sample or an individual. The position of the points is determined by combining the original data in a way that captures the most significant differences. By looking at the plot, we can understand how the data points relate to each other and find groups or trends in the data. PCA plots are used in many areas, such as biology, genetics, finance, and image analysis, to gain insights from large and complex datasets.
+
+Based on the PCA plot, we can observe a distinct separation between the two conditions, bioleaching and continuous. The data points belonging to each condition form distinct clusters, indicating a clear differentiation between the two groups.
+
+<img width="596" alt="Screenshot 2023-05-18 at 12 40 57 AM" src="https://github.com/mimipalys/GenomeAnalysis/assets/65960805/7ee5ddd7-59ae-4f9c-b55c-f2c65c7b4bd6">
 
 
