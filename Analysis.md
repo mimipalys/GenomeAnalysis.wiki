@@ -159,3 +159,33 @@ After trimming the reads FastQC is run again, this time with the trimmed reads. 
 The graph illustrates the presence of adapters in the trimmed reads. It indicates that a significant portion of the adapters has been successfully removed, resulting in only a few remaining sequences. These remaining sequences can be considered negligible in the context of further analysis.
 
 The results demonstrate that the trimming process has effectively enhanced the quality of the reads by eliminating a substantial amount of adapter content. Consequently, the trimmed reads are deemed suitable for subsequent analysis tasks.
+
+
+***
+## **Synteny Genome Comparison**
+We conducted a synteny comparison to assess the conservation of homologous genes and their order across different species in relation to the L. ferriphilum type strain. Four genomes were included in the comparison, representing various species.
+
+The first genome belongs to another strain of L. ferriphilum, namely ML04, for which a fully assembled genome was available. We also included Leptospirillum ferrooxidans, which is another species within the same genus.
+
+To expand the analysis further, we selected two species from the Nitrospiraceae family. Initially, only Nitrospira defluvii was chosen. However, due to a significant difference in genome size between Nitrospira defluvii (4Mbp) and L. ferriphilum (2.6Mbp), we also included Thermodesulfovibrio yellowstonii with a genome size of 2Mbp to provide a more comprehensive comparison within the family.
+
+By examining these four genomes, we aimed to gain insights into the degree of gene conservation and the preservation of gene order across species, particularly in relation to the L. ferriphilum type strain.
+
+### Blastn:
+To generate the synteny plots, we first created a BLAST database using the sequence of the L. ferriphilum type strain. Blastn is a local alignment algorithm included in BLAST that allows you to compare a nucleotide query against a database, or two nucleotide sequences against each other. It can be used from a single gene to the entire genome. Subsequently, we performed pairwise alignments of each species against this database using the blastn algorithm. The code snippet provided below demonstrates the construction of the database and the comparison with L. ferriphilum ML04. Similar code was utilized for the remaining species. click [here](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/blastn.sh) to view the Blastn code.
+
+after that I took the file ran it in artemis and run ACT on a software and this is what I got:
+
+### Synteny graph using Aretemis
+<img width="1034" alt="Screenshot 2023-05-10 at 4 30 31 PM" src="https://github.com/mimipalys/GenomeAnalysis/assets/65960805/2596c16b-6a0b-448a-b32c-551997605fa7">
+
+
+The analysis shows that the genes are matching with the reverse strand of the L. ferriphilum ML04. Which shows that the synteny is seen between these two strains, but there are some genes that are not matching.
+
+
+***
+## **aligning, counting, and Deferential Expression**
+### combining HTseq with BWA and samtools:
+
+
+
