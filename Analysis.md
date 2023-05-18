@@ -73,6 +73,7 @@ By running these commands, you will obtain a dot-plot image (in PNG format) that
 
 The plot displays two contigs from the reference genome on the x-axis and two contigs from the genome assembly on the y-axis. Contig 1 from the assembly aligns well and connects fully with the reference, but its unsorted order creates a "leap" in the plot despite the similarities. The lengths of contig 1 differ between the paper and the assembly report, explaining the small representation of contig 2 in the plot due to its shorter length.
 
+## **Annotation**
 ### Prokka:
 
 The final step in the DNA assembly process involves annotation using Prokka. After assembling our genome or metagenome, the next task is to predict the genetic elements it contains. To enhance our annotation, it is valuable to associate biological information with the predicted genetic elements, such as their biochemical functions or involvement in specific biological processes. An effective approach is to utilize software pipelines that automate the annotation process by combining multiple programs.
