@@ -82,8 +82,6 @@ However, it's important to note that while these automated approaches provide a 
 
 Prokka is a software pipeline specifically designed for the annotation of prokaryotic genomes. It incorporates various tools to perform both structural and functional annotation, enabling the prediction and identification of genetic elements encoded in the genome.
 
-If you are annotating Archaea, it's crucial to be mindful of the default bacterial annotation setting in Prokka. Make sure to check the "kingdom" option and adjust it accordingly to ensure accurate annotation for Archaea genomes.
-
 By utilizing Prokka, we can streamline the annotation process, combining structural and functional annotation tools, and provide valuable insights into the genetic elements within the assembled genome or metagenome.
 
 the following command is used to run Prokka:
@@ -164,13 +162,7 @@ The results demonstrate that the trimming process has effectively enhanced the q
 
 ***
 ## **Synteny Genome Comparison**
-We conducted a synteny comparison to assess the conservation of homologous genes and their order across different species in relation to the L. ferriphilum type strain. Four genomes were included in the comparison, representing various species.
-
-The first genome belongs to another strain of L. ferriphilum, namely ML04, for which a fully assembled genome was available. We also included Leptospirillum ferrooxidans, which is another species within the same genus.
-
-To expand the analysis further, we selected two species from the Nitrospiraceae family. Initially, only Nitrospira defluvii was chosen. However, due to a significant difference in genome size between Nitrospira defluvii (4Mbp) and L. ferriphilum (2.6Mbp), we also included Thermodesulfovibrio yellowstonii with a genome size of 2Mbp to provide a more comprehensive comparison within the family.
-
-By examining these four genomes, we aimed to gain insights into the degree of gene conservation and the preservation of gene order across species, particularly in relation to the L. ferriphilum type strain.
+We conducted a synteny comparison to assess the conservation of homologous genes and their order across different species in relation to the L. ferriphilum type strain. By examining the ML-04 gene and my gene, we aimed to gain insights into the degree of gene conservation and the preservation of gene order across species, particularly in relation to the L. ferriphilum type strain.
 
 ### Blastn:
 To generate the synteny plots, we first created a BLAST database using the sequence of the L. ferriphilum type strain. Blastn is a local alignment algorithm included in BLAST that allows you to compare a nucleotide query against a database, or two nucleotide sequences against each other. It can be used from a single gene to the entire genome. Subsequently, we performed pairwise alignments of each species against this database using the blastn algorithm. The code snippet provided below demonstrates the construction of the database and the comparison with L. ferriphilum ML04. Similar code was utilized for the remaining species. click [here](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/blastn.sh) to view the Blastn code.
@@ -181,7 +173,7 @@ after that I took the file ran it in artemis and run ACT on a software and this 
 <img width="1034" alt="Screenshot 2023-05-10 at 4 30 31 PM" src="https://github.com/mimipalys/GenomeAnalysis/assets/65960805/2596c16b-6a0b-448a-b32c-551997605fa7">
 
 
-The analysis shows that the genes are matching with the reverse strand of the L. ferriphilum ML04. Which shows that the synteny is seen between these two strains, but there are some genes that are not matching.
+The analysis shows that the genes are matching with the reverse strand of the L. ferriphilum ML04. Which shows that the synteny is seen between these two strain.
 
 
 ***
