@@ -173,7 +173,7 @@ after that I took the file ran it in artemis and run ACT on a software and this 
 <img width="1034" alt="Screenshot 2023-05-10 at 4 30 31 PM" src="https://github.com/mimipalys/GenomeAnalysis/assets/65960805/2596c16b-6a0b-448a-b32c-551997605fa7">
 
 
-The analysis shows that the genes are matching with the reverse strand of the L. ferriphilum ML04. Which shows that the synteny is seen between these two strain.
+The analysis shows that the genes are matching more with the reverse strand (blue)then the synteny stand (red) with some breaks in synteny that are seen as blank spaces of the L. ferriphilum ML04. Which shows that the synteny is seen between these two strain.
 
 
 ***
@@ -227,6 +227,10 @@ Based on the PCA plot, we can observe a distinct separation between the two cond
 
 ***
 ## **conclusion**
-The assembly of the Leptospirillum ferriphilum type strain genome was successfully accomplished, aligning well with the available reference genome. The genome annotation revealed the presence of niche-specific genes, as well as essential housekeeping genes. Detailed mapping of metabolic pathways showcased the inclusion of genes involved in nitrogen fixation, biofilm formation, flagellar assembly, and chemotaxis among others. Interestingly, some of these genes were shared with Acidithiobacillus ferrooxidans, indicating a commonality in the iron oxidizer niche. While synteny was highly conserved within strains of the same species, it displayed variations when compared to different species within the same genus.
+The assembly of the Leptospirillum ferriphilum type strain genome was successfully accomplished, aligning well with the available reference genome and evaluated. which Prokka we annotated the prokaryotic genomes and streamlined the annotation process, combined Structural and functional annotation tools, and provided valuable insights into the genetic elements within the assembled genome. Furthermore we checked the quality of the preprocessed data before and after trimming, resulting in that the trimming process has effectively enhanced the quality of the reads by eliminating a substantial amount of adapter content. We then proceeded to compare the ML-04 gene from NCBI and gene obtained from genome assembly in ACT which shows that the synteny is seen between these two strain. Lastly, Detailed mapping of metabolic pathways showcased the inclusion of genes involved in nitrogen fixation, biofilm formation, flagellar Mapping, Counting, and Deferential Expression showed at the end different types of plot regarding the genes using PlotMA HeatMap ,and PCA plot.
 
 Furthermore, the transcriptome analysis uncovered significant expression differences between chemostat cultures and bioleaching cultures, particularly in genes associated with motility and biofilm formation. These genes exhibited higher expression levels in bioleaching cultures, suggesting their crucial role in acquiring nutrients when they are not readily available in the surrounding solution.
+
+From the paper Utilizing PacBio single-molecule real-time (SMRT) long-read sequencing, researchers successfully assembled a circular chromosome and gained valuable insights into how L. ferriphilumT adapts to acidic, metal-rich environments found in sulfidic minerals. This knowledge has implications not only in natural surroundings but also in industrial applications. In addition, by sequencing RNA transcripts and identifying proteins, scientists were able to uncover the stress factors involved in chalcopyrite biomining and shed light on the resistance systems deployed by L. ferriphilumT.
+
+overall, both the paper and current results showed higher expression in metal resistance and motility related genes in bioleaching samples than continuous samples.
