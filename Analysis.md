@@ -253,31 +253,6 @@ LAMINCKD_00408 | Flagellar biosynthesis protein FlhA | Chemotaxis and motilit
 
 LAMINCKD_01845 | Cbb3-type cytochrome c oxidase subunit CcoN1 | Energy conservation
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
  
 
-overall, both the paper and current results showed higher expression in metal resistance and motility related genes in bioleaching samples than continuous samples.
+overall, both the paper and current results showed higher expression in Chemotaxis and motility related genes in bioleaching samples than continuous samples.
