@@ -140,8 +140,7 @@ The following plots were obtained using FastQC:
 ### Reverse Strand for ERR2036629
 ![reverse](https://github.com/mimipalys/GenomeAnalysis/assets/65960805/566534f7-9f17-44dd-8eaf-d11510f5a56d)
 
-The output of FastQC contains result in HTML format. To collate the results, MultiQC is used. MultiQC combines the plot to a single plot.
-
+The output of FastQC contains result in HTML format.
 ### Trimmomatic:
 When working with short-read data, it is crucial to eliminate low-quality base-calls and remove any adapters present in the reads. While some assemblers may handle this step automatically, there are cases where manual intervention is necessary and cannot be avoided. This process can be time-consuming and consume a significant amount of storage space. Therefore, we provide pre-trimmed reads to save you time and storage resources. However, for certain samples, you may still need to perform trimming.
 
