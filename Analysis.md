@@ -229,8 +229,55 @@ Based on the PCA plot, we can observe a distinct separation between the two cond
 ## **conclusion**
 The assembly of the Leptospirillum ferriphilum type strain genome was successfully accomplished, aligning well with the available reference genome and evaluated. which Prokka we annotated the prokaryotic genomes and streamlined the annotation process, combined Structural and functional annotation tools, and provided valuable insights into the genetic elements within the assembled genome. Furthermore we checked the quality of the preprocessed data before and after trimming, resulting in that the trimming process has effectively enhanced the quality of the reads by eliminating a substantial amount of adapter content. We then proceeded to compare the ML-04 gene from NCBI and gene obtained from genome assembly in ACT which shows that the synteny is seen between these two strain. Lastly, we mapped and sorted our gene files To facilitate the counting of mapped reads associated with genomic features using HTSeq. Then used Deferential Expression at the end to show different types of plot and applying analysis regarding the genes using PlotMA HeatMap,and PCA plot.
 
-Furthermore, the transcriptome analysis uncovered significant expression differences between chemostat cultures and bioleaching cultures, particularly in genes associated with motility and biofilm formation. These genes exhibited higher expression levels in bioleaching cultures, suggesting their crucial role in acquiring nutrients when they are not readily available in the surrounding solution.
+From the paper, utilizing PacBio single-molecule real-time (SMRT) long-read sequencing, researchers successfully assembled a circular chromosome and gained valuable insights into how L. ferriphilumT adapts to acidic, metal-rich environments found in sulfidic minerals. This knowledge has implications not only in natural surroundings but also in industrial applications. In addition, by sequencing RNA transcripts and identifying proteins, scientists were able to uncover the stress factors involved in chalcopyrite biomining and shed light on the resistance systems deployed by L. ferriphilumT.Further, Adaptations mentioned were: General genome data, Comparison with other Leptospirillum ferriphilum genomes, Energy conservation, Carbon dioxide fixation, Nitrogen fixation, pH homeostasis mechanisms, Metal resistance systems, Oxidative stress management, Chemotaxis and motility, Quorum sensing and c-di-GMP, Biofilm formation, and Biomining lifestyle.
 
-From the paper Utilizing PacBio single-molecule real-time (SMRT) long-read sequencing, researchers successfully assembled a circular chromosome and gained valuable insights into how L. ferriphilumT adapts to acidic, metal-rich environments found in sulfidic minerals. This knowledge has implications not only in natural surroundings but also in industrial applications. In addition, by sequencing RNA transcripts and identifying proteins, scientists were able to uncover the stress factors involved in chalcopyrite biomining and shed light on the resistance systems deployed by L. ferriphilumT.
+when analysing the .tsv file from Prokka these are some noticeable finds:
+Continues:-
+LAMINCKD_00196 | Adenylylsulfate reductase subunit beta | Energy conservation
+
+LAMINCKD_00197 | Adenylylsulfate reductase subunit alpha | Oxidative stress management
+
+LAMINCKD_00273 | Diaminobutyrate--2-oxoglutarate transaminase | Nitrogen fixation
+
+LAMINCKD_00274 | L-ectoine synthase | Oxidative stress management
+
+LAMINCKD_00406 | Flagellum site-determining protein YlxH | Chemotaxis and motility
+
+LAMINCKD_01758 | Sulfite reductase [ferredoxin]| Nitrogen fixation
+
+
+Bleaching:-
+LAMINCKD_00407 | Flagellar biosynthesis protein FlhF | Chemotaxis and motility
+
+LAMINCKD_00408 | Flagellar biosynthesis protein FlhA | Chemotaxis and motility
+
+LAMINCKD_01845 | Cbb3-type cytochrome c oxidase subunit CcoN1 | Energy conservation
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
 
 overall, both the paper and current results showed higher expression in metal resistance and motility related genes in bioleaching samples than continuous samples.
