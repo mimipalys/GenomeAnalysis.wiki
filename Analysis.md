@@ -76,13 +76,13 @@ The plot displays two contigs from the reference genome on the x-axis and two co
 ## **Annotation**
 ### Prokka:
 
-The final step in the DNA assembly process involves annotation using Prokka. After assembling our genome or metagenome, the next task is to predict the genetic elements it contains. To enhance our annotation, it is valuable to associate biological information with the predicted genetic elements, such as their biochemical functions or involvement in specific biological processes. An effective approach is to utilize software pipelines that automate the annotation process by combining multiple programs.
+The final step in the DNA assembly process involves annotation using Prokka. After assembling our genome, the next task is to predict the genetic elements it contains. To enhance our annotation, it is valuable to associate biological information with the predicted genetic elements, such as their biochemical functions or involvement in specific biological processes. An effective approach is to utilize software pipelines that automate the annotation process by combining multiple programs.
 
 However, it's important to note that while these automated approaches provide a solid starting point, they may contain errors and often require manual curation for thorough analysis.
 
 Prokka is a software pipeline specifically designed for the annotation of prokaryotic genomes. It incorporates various tools to perform both structural and functional annotation, enabling the prediction and identification of genetic elements encoded in the genome.
 
-By utilizing Prokka, we can streamline the annotation process, combining structural and functional annotation tools, and provide valuable insights into the genetic elements within the assembled genome or metagenome.
+By utilizing Prokka, we can streamline the annotation process, combining structural and functional annotation tools, and provide valuable insights into the genetic elements within the assembled genome.
 
 the following command is used to run Prokka:
 
