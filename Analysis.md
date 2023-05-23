@@ -213,7 +213,7 @@ In this plot, the blue dots represent significant log fold change values with a 
 <img width="596" alt="Screenshot 2023-05-18 at 12 40 43 AM" src="https://github.com/mimipalys/GenomeAnalysis/assets/65960805/4d976482-d640-4fbb-9d45-4d140979de0d">
 
 ### HeatMap
-A heatmap was created to show how gene expression is affected by the two conditions. The heatmap highlights the top 10 genes with the most significant upregulation and the top 10 genes with the most significant downregulation. Gene names and functions were obtained from earlier annotations (prokka). The data was transformed using the varianceStabilizingTransformation (VST) method for better visualization.
+A heatmap was created to show how gene expression is affected by the two conditions. The heatmap highlights the top 10 genes with the most significant upregulation and the top 10 genes with the most significant downregulation. Gene names and functions were obtained from earlier annotations (prokka). The data was transformed using the varianceStabilizingTransformation (VST) method for better visualization. on the right side of the heatmap there is th continuous groups and on the left side is the bioleaching group. the higher the heat scale is the more expressed is one of the 2 groups.
 
 <img width="596" alt="Screenshot 2023-05-18 at 12 40 50 AM" src="https://github.com/mimipalys/GenomeAnalysis/assets/65960805/f60eae3d-4f2d-405a-a9b4-5d2e1217d8c7">
 
