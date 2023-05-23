@@ -208,7 +208,7 @@ To compare gene expression between samples, we first count the number of reads t
 when running [DESeq2](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/DESeq2.R) in R and inputed the proper information to run the proper analyses we found the following:
 
 ### PlotMA
-In this plot, the blue dots represent significant log fold change values with a p-value greater than 0.05. The plot displays the log2 fold changes relative to the mean of normalized counts for all samples in the DESeqDataSet. Values below the 0 axis indicate downregulation, while values above the 0 axis indicate upregulation. In this case, there were 363 downregulated genes and 368 upregulated genes, irrespective of their respective p-values.
+In this plot, the blue dots represent significant log fold change values with a p-value greater than 0.05. The plot displays the log2 fold changes relative to the mean of normalized counts for all samples in the DESeqDataSet. Values below the 0 axis indicate downregulation as in the more expressed bioleaching group, while values above the 0 axis indicate upregulation as in the more expressed continuous group. 
 
 <img width="596" alt="Screenshot 2023-05-18 at 12 40 43 AM" src="https://github.com/mimipalys/GenomeAnalysis/assets/65960805/4d976482-d640-4fbb-9d45-4d140979de0d">
 
