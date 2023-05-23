@@ -71,7 +71,7 @@ By running these commands, you will obtain a dot-plot image (in PNG format) that
 
 ![lferriphilum](https://github.com/mimipalys/GenomeAnalysis/assets/65960805/554be8b1-0b74-468f-a5c6-9c917a655908)
 
-The plot displays two contigs from the reference genome on the x-axis and one contig from the genome assembly on the y-axis. Contig 1 from the assembly aligns well and connects fully with the reference, but its unsorted order creates a "leap" in the plot despite the similarities. The lengths of contig 1 differ between the paper and the assembly report, explaining the small representation of contig 2 in the plot due to its shorter length.
+The plot displays two contigs from the reference genome on the x-axis and one contig from the genome assembly on the y-axis. Contig 1 from the assembly aligns well and connects fully with the reference, but its unsorted order creates a "leap" in the plot despite the similarities.
 
 ## **Annotation**
 ### Prokka:
