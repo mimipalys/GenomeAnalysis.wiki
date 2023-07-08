@@ -162,10 +162,10 @@ Here’s a breakdown of my [code](https://github.com/mimipalys/GenomeAnalysis/bl
 
 The Fast QC outputs several different files which includes HTML files. Heres are 2 graphs for forward and reverse strain for ERR2036629 as an example of the files that I picked to analyse.
 
-_Forward Strand for ERR2036629_
+**_Forward Strand for ERR2036629_**
 ![](https://user-images.githubusercontent.com/65960805/239144716-7276dfb2-a511-4641-ad76-aa95f3e961b4.png)
 
-_Reverse Strand for ERR2036629_
+**_Reverse Strand for ERR2036629_**
 ![](https://user-images.githubusercontent.com/65960805/239144714-566534f7-9f17-44dd-8eaf-d11510f5a56d.png)
 
 The graph shows the reads in the graph. you have the green, yellow, and red layers. It shows the reads from great quality to bad quality respectively.
@@ -207,10 +207,10 @@ Here’s a breakdown of my [code](https://github.com/mimipalys/GenomeAnalysis/bl
 
 Basically from here by applying Trimmomatic, It performed various trimming and quality filtering operations on paired-end Illumina sequencing reads. This process has been repeated in total 5 times for different files and outputted in a serpent folder. Then with the new times Fast QC was applied to them to output the trimmed Fast QC results to be compared.
 
-_Forward Strand for ERR2036629_
+**_Forward Strand for ERR2036629_**
 ![](https://user-images.githubusercontent.com/65960805/239147359-c7359c50-f7f6-4fd7-88c2-3f5d70d1a93c.png)
 
-_Reverse Strand for ERR2036629_
+**_Reverse Strand for ERR2036629_**
 ![](https://user-images.githubusercontent.com/65960805/239147355-ee17fe0c-4707-4a73-a481-3cd5fefb9062.png)
 
 By viewing and comparing the 2 figures, we can see that by removing a significant amount of adapter material during the trimming process, the readings' quality has been significantly improved. As a result, the reduced reads are accepted for use in further analytic operations.
@@ -266,7 +266,7 @@ Here I’ve decided to combine Mapping and Counting into one step for easier and
 
 HTSeq is a Python tool created especially for this purpose, to make it easier to count mapped reads connected to genomic characteristics. A comprehensive investigation of gene expression patterns is made possible by the powerful capabilities provided by HTSeq for precisely measuring the reads that correspond to different genomic characteristics.
 
-Here's a snippet and a breakdown of all the tools combined together into one [code](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/htseq.sh).
+Here's a snippet and a breakdown of all the tools combined together into one [code](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/htseq.sh):
 
 `bwa mem -t 5 $CANU $TRIMMED/ERR2036629_trimmed__1P.fastq.gz $TRIMMED/ERR2036629_trimmed__2P.fastq.gz -- samtools sort -- htseq-count -t CDS -i ID -f bam -s no -r pos - $PROKKA > $OUTPUT/output_2036629.txt`
 
