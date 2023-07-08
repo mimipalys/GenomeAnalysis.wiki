@@ -23,12 +23,12 @@ As mentioned before, I first started with assembly from the first phase by using
 
 This is the breakdown of the command I used for Canu:
 
-`canu \`
-`-p lferriphilum \`
-`-d $OUTPUT \`
-`useGrid=false \`
-`genomeSize=2.4m \`
-`-pacbio $INPUT`
+`canu \
+-p lferriphilum \
+-d $OUTPUT \
+useGrid=false \
+genomeSize=2.4m \
+-pacbio $INPUT`
 
 `-p: is used to specify the prefix or name of the assembly project. In this case, it is set to "lferriphilum".`
 
@@ -111,7 +111,7 @@ The figure below shows the dot plot made from running mummerplot. The plot shows
 ## Prokka
 The final part of the first phase is the annotation. is the process of identifying features of interest in a set of genomic DNA sequences, and labelling them with useful information. Basically, This step is to predict what genetic elements it encodes. The goal here is to find the biological information within those elements. For the annotation part, I decided to use Prokka as a tool to annotate my genome. Prokka integrates many bioinformatics tools and datasets to predict and annotate genes and other genomic traits, automating the genome annotation process. It provides structural and functional annotation, giving important details about a prokaryotic genome's genetic makeup and probable biological purposes.
 
-`Here’s a breakdown of my [code](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/prokka.sh) that I used for Prokka:`
+Here’s a breakdown of my [code](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/prokka.sh) that I used for Prokka:
 
 `prokka --outdir $OUTPUT --prefix prokka_combined $INPUT`
 
