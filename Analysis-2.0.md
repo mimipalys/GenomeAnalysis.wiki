@@ -340,7 +340,7 @@ LAMINCKD_01845 -- Cbb3-type cytochrome c oxidase subunit CcoN1 -- Energy conserv
 When comparing the finding to the graph from the paper we can see that Chemotaxis and motility are more expressed in bioleaching in both my findings and the papers because it allows more efficient colonization to mineral surfaces than others. Also, the paper and the analysis agree that the Oxidative stress management is more represented in the continuous group than in bioleaching.
 
 ![](https://user-images.githubusercontent.com/36506640/239095152-9cd425c7-c853-4284-8d1d-db5cb77964b9.png)
-`Figure.5 Heat Map`
+`Figure.5 Overview of differential expression in the paper`
 
 overall, for the most part, my results and the paper's findings do have similar conclusions. I feel like in general the paper and the analysis agree that bioleaching cultures and the continuous group seem to have an equal expression in general. some adaptations are more expressed in the bioleaching group and some more in the continuous group.
 
