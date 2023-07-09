@@ -1,4 +1,5 @@
 `_**# Genome wiki**_`
+
 `_**# Welcome to the GenomeAnalysis Analysis page :)**_`
 
 ***
@@ -73,7 +74,7 @@ The cumulative length plot is a graphical representation used to visualize the c
 
 We can also double-check that by viewing the other plot, let's check The GC content plot.
 
-The GC content plot: is the total number of G and C nucleotides in the assembly, divided by the total length of the assembly. We can see from the figure below that the contig is also aligned almost perfectly with the reference genome, therefore also agreeing with The cumulative length plot that the assembly from Canu can be concluded as reliable.
+The GC content plot: is the total number of G and C nucleotides in the assembly, divided by the total length of the assembly [4]. As it can seen from the figure below that the contig is also aligned almost perfectly with the reference genome, therefore also agreeing with The cumulative length plot that the assembly from Canu can be concluded as reliable.
 
 
 ![](https://user-images.githubusercontent.com/65960805/239137193-c0bdb2fe-946a-4f2f-a2d5-e13f4bb16cc4.png)
@@ -83,7 +84,8 @@ I didn’t stop there with the evaluation I continued by also applying the MUMer
 
 ### MUMerplot
 
-Mummerplot is a script utility that translates output from Mummer, Nucmer, Promer, or Show-Tiling into a format appropriate for plotting with Gnuplot. A sequence is placed out on each axis in an alignment dot plot, which plots a point at each location where the two sequences exhibit similarity. You can click [here] to view my code for MUMerplot
+Mummerplot is a script utility that translates output from Mummer, Nucmer, Promer, or Show-Tiling into a format appropriate for plotting with Gnuplot. A sequence is placed out on each axis in an alignment dot plot, which plots a point at each location where the two sequences exhibit similarity. You can click [here] to view my code for MUMerplot [6].
+
 The following is a breakdown of the code I used:
 
 `mummerplot \`
@@ -109,7 +111,7 @@ The figure below shows the dot plot made from running mummerplot. The plot shows
 
 ## Annotation:
 ## Prokka
-The final part of the first phase is the annotation. is the process of identifying features of interest in a set of genomic DNA sequences, and labelling them with useful information. Basically, This step is to predict what genetic elements it encodes. The goal here is to find the biological information within those elements. For the annotation part, I decided to use Prokka as a tool to annotate my genome. Prokka integrates many bioinformatics tools and datasets to predict and annotate genes and other genomic traits, automating the genome annotation process. It provides structural and functional annotation, giving important details about a prokaryotic genome's genetic makeup and probable biological purposes.
+The final part of the first phase is the annotation. is the process of identifying features of interest in a set of genomic DNA sequences, and labelling them with useful information. Basically, This step is to predict what genetic elements it encodes. The goal here is to find the biological information within those elements [2]. For the annotation part, I decided to use Prokka as a tool to annotate my genome. Prokka integrates many bioinformatics tools and datasets to predict and annotate genes and other genomic traits, automating the genome annotation process. It provides structural and functional annotation, giving important details about a prokaryotic genome's genetic makeup and probable biological purposes [2][7].
 
 Here’s a breakdown of my [code](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/prokka.sh) that I used for Prokka:
 
@@ -142,7 +144,7 @@ _FastQC's primary tasks include:_
 
 * Exporting results to a permanent HTML report
 
-* Enabling automatic report production, offline operations are used instead of the interactive application.
+* Enabling automatic report production, offline operations are used instead of the interactive application [8].
 
 Here’s a breakdown of my [code](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/fastqc.sh) that I used for Fast QC:
 
@@ -172,7 +174,7 @@ The graph shows the reads in the graph. you have the green, yellow, and red laye
 
 
 ## Trimmomatic:
-Trimmomatic is a quick, multithreaded command line utility that may be used to trim, crop, and remove adapters from Illumina (FASTQ) data.
+Trimmomatic is a quick, multithreaded command line utility that may be used to trim, crop, and remove adapters from Illumina (FASTQ) data [9].
 
 Here’s a breakdown of my [code](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/trimmomatic.sh) that I used for Trimmomatic:
 
@@ -222,7 +224,7 @@ By viewing and comparing the 2 figures, we can see that by removing a significan
 The fourth phase is genome comparison. Here we compared the gene that I got from assembly to the gene that is most similar to it which is the ML-04 gene using blast and then viewing the file in Artemis for feather analysis.
 
 ## Blast:
-Blastn is part of BLAST a local alignment mechanism that enables you to compare two nucleotide sequences or a nucleotide query against a database. It can be used for the entire genome or just one gene. After that, we used the blastn technique to make pairwise alignments of each species against this database. And for our case as mentioned before we blasted our gene against the ML-04 gene.
+Blastn is part of BLAST a local alignment mechanism that enables you to compare two nucleotide sequences or a nucleotide query against a database. It can be used for the entire genome or just one gene. After that, we used the blastn technique to make pairwise alignments of each species against this database. And for our case as mentioned before we blasted our gene against the ML-04 gene [10].
 
 Here’s the [code](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/blastn.sh) and the explanation of it:
 
@@ -245,7 +247,7 @@ After blasting the 2 files, the next step is to take the output file and visuali
 ## Synteny:
 Artemis Comparison Tool (ACT) is another visualisation tool specially designed for displaying pairwise comparisons between two or more DNA sequences (obtained with BLAST).
 
-The figure below shows the Syntany graph that I constructed using ACT. The Synteny graph is the visual representation of gene order preservation and rearrangements in related genomes. Genes or genomic areas are represented as nodes in the network, and connections between them are called Synteny. It aids in understanding genome evolution and conservation by identifying conserved gene order, detecting rearrangements, and analysing evolutionary links. Here in the figure the blue represents the Syntany strand and the red represents the reverse strand. And from that, we can see that there are more similarities than differences here because these organisms are very closely related. Of course, there are some inversions here but it’s to be expected for some regions to be different, but overall there are more similarities than differences.
+The figure below shows the Syntany graph that I constructed using ACT. The Synteny graph is the visual representation of gene order preservation and rearrangements in related genomes. Genes or genomic areas are represented as nodes in the network, and connections between them are called Synteny. It aids in understanding genome evolution and conservation by identifying conserved gene order, detecting rearrangements, and analysing evolutionary links [11]. Here in the figure the blue represents the Syntany strand and the red represents the reverse strand. And from that, we can see that there are more similarities than differences here because these organisms are very closely related. Of course, there are some inversions here but it’s to be expected for some regions to be different, but overall there are more similarities than differences.
 
 ![](https://user-images.githubusercontent.com/65960805/239149369-2596c16b-6a0b-448a-b32c-551997605fa7.png)
 
@@ -260,11 +262,11 @@ The last phase of the genome analysis is Mapping, Counting, and Deferential Expr
 ## combining HTseq with BWA and Samtools:
 Here I’ve decided to combine Mapping and Counting into one step for easier and faster processing. For mapping, I used BWA, for post-mapping I used SAMtools, and for counting I used HTseq.
 
- BWA (Burrows-Wheeler Aligner) is a flexible software programme made primarily for mapping low-divergent sequences to a reference genome, with the exception of sequences with an exon-intron structure. Reads are often mapped to assembled genomes in a variety of lab settings to serve a variety of goals. BWA-MEM, which is suitable for sequences with a length of 70 bp to 1 MB, is the approach that we can employ.
+ BWA (Burrows-Wheeler Aligner) is a flexible software programme made primarily for mapping low-divergent sequences to a reference genome, with the exception of sequences with an exon-intron structure. Reads are often mapped to assembled genomes in a variety of lab settings to serve a variety of goals. BWA-MEM, which is suitable for sequences with a length of 70 bp to 1 MB, is the approach that we can employ [12].
 
- SAMtools is a potent toolbox used for post-mapping analysis on alignment files in the SAM format. It provides a variety of tools for manipulating alignments, including sorting, merging, indexing, and creating alignments in a format specific to each place. These features provide you with the ability to effectively extract certain data from mapping files and carry out a number of activities.
+ SAMtools is a potent toolbox used for post-mapping analysis on alignment files in the SAM format. It provides a variety of tools for manipulating alignments, including sorting, merging, indexing, and creating alignments in a format specific to each place. These features provide you with the ability to effectively extract certain data from mapping files and carry out a number of activities [2].
 
-HTSeq is a Python tool created especially for this purpose, to make it easier to count mapped reads connected to genomic characteristics. A comprehensive investigation of gene expression patterns is made possible by the powerful capabilities provided by HTSeq for precisely measuring the reads that correspond to different genomic characteristics.
+HTSeq is a Python tool created especially for this purpose, to make it easier to count mapped reads connected to genomic characteristics. A comprehensive investigation of gene expression patterns is made possible by the powerful capabilities provided by HTSeq for precisely measuring the reads that correspond to different genomic characteristics [13].
 
 Here's a snippet and a breakdown of all the tools combined together into one [code](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/htseq.sh):
 
@@ -280,10 +282,10 @@ Basically, this command aligns trimmed paired-end RNA reads to a reference genom
 
 
 ## DESeq2:
-After the entire process is done we employ our DESeq2 (the program that we will run for Deferential Expression). DESeq2 is an R package used to analyze the differences in gene expression between conditions or groups. DESeq2 helps estimate variance-mean dependence in the read counts and performs statistical tests for detecting differential expression. For this part, we will look at different plots we made by using DEseq2 in the R program and analyse them. If you want to view the R code, you can go [here]. The three types of plots we outputted were PlotMA, Heat Map, and PCA plot.
+After the entire process is done we employ our DESeq2 (the program that we will run for Deferential Expression). DESeq2 is an R package used to analyze the differences in gene expression between conditions or groups. DESeq2 helps estimate variance-mean dependence in the read counts and performs statistical tests for detecting differential expression [2]. For this part, we will look at different plots we made by using DEseq2 in the R program and analyse them. If you want to view the R code, you can go [here](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/DESeq2.R). The three types of plots we outputted were PlotMA, Heat Map, and PCA plot.
 
 ### MA Plot
-In genomics and bioinformatics, the differential expression of genes or characteristics between two conditions or experimental groups is typically visualised using the MA plot, a graphical depiction. The "A" refers to average abundance or intensity, while the "M" stands for log-ratio or log-fold change.
+In genomics and bioinformatics, the differential expression of genes or characteristics between two conditions or experimental groups is typically visualised using the MA plot, a graphical depiction. The "A" refers to average abundance or intensity, while the "M" stands for log-ratio or log-fold change [14].
 
 For the plot that I got, as seen below, the blue dots represent a significant value if blue is under 0.05, and the grey represents the opposite. The dotes that are above the 0 line represent the continuous group. The dotes that are under the 0 line represent the bioleaching group. If the dotes are under the line then it's more expressed in bioleaching and if over more then it's more expressed in the continuous group.
 
@@ -291,7 +293,7 @@ For the plot that I got, as seen below, the blue dots represent a significant va
 
 
 ### HeatMap
-A heatmap is a type of visualisation that shows the relative values of a matrix or dataset through colour coding. In data analysis, heatmaps are often employed, especially in the domains of genetics, bioinformatics, and data visualisation.
+A heatmap is a type of visualisation that shows the relative values of a matrix or dataset through colour coding. In data analysis, heatmaps are often employed, especially in the domains of genetics, bioinformatics, and data visualisation [15].
 
 Here I created the Heatmap to show how gene expression is affected by the two conditions. The heatmap highlights the top 20 genes 10 with the most significant upregulation and 10 with the most significant downregulation. Gene names and functions were obtained from earlier annotations (Prokka). The data were transformed using the varianceStabilizingTransformation (VST) method for better visualization. on the right side of the heatmap there are the continuous groups and on the left side is the bioleaching group. the higher the heat scale is the more expressed is one of the 2 groups. Later on, I used the heat map to compare the .tsv file from Prokka to see if there are any significant features that I can find here.
 
@@ -299,7 +301,7 @@ Here I created the Heatmap to show how gene expression is affected by the two co
 
 
 ### PCA plot
-A PCA plot is a way to simplify and visualize complex data. It helps us see patterns and relationships by reducing the data's dimensions while keeping the important information. Each point on the plot represents a data point, like a sample or an individual. The position of the points is determined by combining the original data in a way that captures the most significant differences. By looking at the plot, we can understand how the data points relate to each other and find groups or trends in the data. PCA plots are used in many areas, such as biology, genetics, finance, and image analysis, to gain insights from large and complex datasets.
+A PCA plot is a way to simplify and visualize complex data. It helps us see patterns and relationships by reducing the data's dimensions while keeping the important information. Each point on the plot represents a data point, like a sample or an individual. The position of the points is determined by combining the original data in a way that captures the most significant differences. By looking at the plot, we can understand how the data points relate to each other and find groups or trends in the data. PCA plots are used in many areas, such as biology, genetics, finance, and image analysis, to gain insights from large and complex datasets [15][16].
 
 Based on the PCA plot I got, it can be observed that a distinct separation between the two conditions, bioleaching and continuous. The data points belonging to each condition form distinct clusters, indicating a clear differentiation between the two groups.
 
@@ -312,7 +314,7 @@ Based on the PCA plot I got, it can be observed that a distinct separation betwe
 
 The assembly of the Leptospirillum ferriphilum type strain genome was successfully accomplished, aligning well with the available reference genome and evaluated. using Prokka, annotated the prokaryotic genomes and streamlined the annotation process, combined Structural and functional annotation tools, and provided valuable insights into the genetic elements within the assembled genome. Furthermore, we checked the quality of the preprocessed data before and after trimming, resulting in the trimming process has effectively enhanced the quality of the reads by eliminating a substantial amount of adapter content. We then proceeded to compare the ML-04 gene from NCBI and the gene obtained from genome assembly in ACT which shows that the synteny is seen between these two strains, which show more similarities than differences between the genes. Lastly, we mapped and sorted our gene files To facilitate the counting of mapped reads associated with genomic features using HTSeq. Then used Deferential Expression at the end to show different types of plots and applied analysis regarding the genes using PlotMA HeatMap, and PCA plot. When comparing the findings from Deferential Expression to the paper, we could see that we had mostly similar results to the findings in the paper.
 
-From the paper, utilizing PacBio single-molecule real-time (SMRT) long-read sequencing, researchers successfully assembled a circular chromosome and gained valuable insights into how L. ferriphilumT adapts to acidic, metal-rich environments found in sulfidic minerals. This knowledge has implications not only in natural surroundings but also in industrial applications. In addition, by sequencing RNA transcripts and identifying proteins, scientists were able to uncover the stress factors involved in chalcopyrite biomining and shed light on the resistance systems deployed by L. ferriphilumT.Further, Adaptations mentioned were: General genome data, Comparison with other Leptospirillum ferriphilum genomes, Energy conservation, Carbon dioxide fixation, Nitrogen fixation, pH homeostasis mechanisms, Metal resistance systems, Oxidative stress management, Chemotaxis and motility, Quorum sensing and c-di-GMP, Biofilm formation, and Biomining lifestyle.
+From the paper, utilizing PacBio single-molecule real-time (SMRT) long-read sequencing, researchers successfully assembled a circular chromosome and gained valuable insights into how L. ferriphilumT adapts to acidic, metal-rich environments found in sulfidic minerals. This knowledge has implications not only in natural surroundings but also in industrial applications. In addition, by sequencing RNA transcripts and identifying proteins, scientists were able to uncover the stress factors involved in chalcopyrite biomining and shed light on the resistance systems deployed by L. ferriphilumT.Further, Adaptations mentioned were: General genome data, Comparison with other Leptospirillum ferriphilum genomes, Energy conservation, Carbon dioxide fixation, Nitrogen fixation, pH homeostasis mechanisms, Metal resistance systems, Oxidative stress management, Chemotaxis and motility, Quorum sensing and c-di-GMP, Biofilm formation, and Biomining lifestyle [1].
 
 when analysing the .tsv file from Prokka with the DESeq Heatmap, these are some noticeable finds:
 more expressed in continuous:-
@@ -347,3 +349,25 @@ overall, for the most part, my results and the paper's findings do have similar 
 [4] https://quast.sourceforge.net/docs/manual.html
 
 [5] https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2694472/
+
+[6] https://mummer.sourceforge.net/manual/#mummerplot
+
+[7] https://academic.oup.com/bioinformatics/article/30/14/2068/2390517
+
+[8] https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+
+[9] http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf
+
+[10] https://www.ncbi.nlm.nih.gov/books/NBK569839/
+
+[11] https://academic.oup.com/bioinformatics/article/21/16/3422/216339?login=false
+
+[12] https://bio-bwa.sourceforge.net/bwa.shtml
+
+[13] https://htseq.readthedocs.io/en/release_0.9.1/count.html#count
+
+[14] https://hemtools.readthedocs.io/en/latest/content/Bioinformatics_Core_Competencies/MA-plot.html
+
+[15] https://bioc.ism.ac.jp/packages/2.14/bioc/vignettes/DESeq2/inst/doc/beginner.pdf
+
+[16] https://www.sartorius.com/en/knowledge/science-snippets/what-is-principal-component-analysis-pca-and-how-it-is-used-507186
