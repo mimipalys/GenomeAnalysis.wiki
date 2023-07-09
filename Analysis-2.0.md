@@ -5,7 +5,7 @@
 
 # introduction
 
-Leptospirillum ferriphilum is a gram-negative chemolithoautotrophic acidophile, or bacteria that prefers acidic, metal-rich environments with moderate temperatures. This bacteria can fix CO2 as a carbon source and is an iron oxidizer, which means it utilises ferrous iron (Fe2+) as an electron donor to produce ferric iron (Fe3+). Here, I'm going to extensively examine the Leptospirillum ferriphilum, analyse it, and compare the findings to the analysis's source material.
+Leptospirillum ferriphilum is a gram-negative chemolithoautotrophic acidophile, or bacteria that prefers acidic, metal-rich environments with moderate temperatures. This bacteria can fix CO2 as a carbon source and is an iron oxidizer, which means it utilises ferrous iron (Fe2+) as an electron donor to produce ferric iron (Fe3+) [1]. Here, I'm going to extensively examine the Leptospirillum ferriphilum, analyse it, and compare the findings to the analysis's source material.
 
 # Project Plan
 
@@ -19,7 +19,7 @@ I also stored my Analysis results from running the scripts into 2 main section: 
 # DNA assembly
 
 ## Assembly:
-As mentioned before, I first started with assembly from the first phase by using Canu. The data that was used to assemble the reads from the PacBio sequencing data provided by the paper of the L. ferriphilum. bacteria. Canu is a de novo whole-genome shotgun (WGS) assembler specially designed for long-read sequencing technologies. Canu is known for assembling reads into contigs, performing a quality assessment and trimming the reads of any low-quality regions before assembling. To initiate the assembly process, I directly utilized the raw reads with the following [command](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/canu.sh)
+As mentioned before, I first started with assembly from the first phase by using Canu. The data that was used to assemble the reads from the PacBio sequencing data provided by the paper of the L. ferriphilum. bacteria. Canu is a de novo whole-genome shotgun (WGS) assembler specially designed for long-read sequencing technologies. Canu is known for assembling reads into contigs, performing a quality assessment and trimming the reads of any low-quality regions before assembling. To initiate the assembly process, I directly utilized the raw reads with the following [command](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/canu.sh) [2][3].
 
 This is the breakdown of the command I used for Canu:
 
@@ -42,12 +42,12 @@ genomeSize=2.4m \
 
 
 ## Evaluation:
-After I have finished with the assembly process, the next step was to evaluate the quality of that assembly. The reason behind the evaluation is to determine if any further reassembly or rechecking is necessary. Several tools and software can be used to evaluate the quality of that assembly. I decided to use both the QUAST tool and MUMerplot.
+After I have finished with the assembly process, the next step was to evaluate the quality of that assembly. The reason behind the evaluation is to determine if any further reassembly or rechecking is necessary. Several tools and software can be used to evaluate the quality of that assembly. I decided to use both the QUAST tool and MUMerplot [2].
 
 
 ### QUAST
 
-The Quast tool stands for Quality Assessment Tool. It is used to evaluate genome assemblies by computing various metrics. QUAST can work both with and without a reference genome to compare with and accepts multiple assemblies. I worked with a reference genome. You can view my QUAST code by clicking [Here](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/quast.sh).
+The Quast tool stands for Quality Assessment Tool. It is used to evaluate genome assemblies by computing various metrics. QUAST can work both with and without a reference genome to compare with and accepts multiple assemblies. I worked with a reference genome [4]. You can view my QUAST code by clicking [Here](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/quast.sh).
 The following is a breakdown of the code I used:
 `quast.py \`
 `$INPUT \`
@@ -66,7 +66,7 @@ The following is a breakdown of the code I used:
 In short, the program will align the assembly against the reference genome for analysis. Then output it in the given destination where it will generate various files and reports in that directory. When looking at the files, it outputted various different files. These included PDFs and plot files. I found 2 plot files which were interesting to me: The cumulative length plot, and the GC content plot.
 
 _**The cumulative length plot:**_
-The cumulative length plot is a graphical representation used to visualize the cumulative length of DNA sequences or contigs in a genome assembly. This plot is commonly used in genomics and bioinformatics to assess the completeness and continuity of genome assemblies. In the figure below the plot shows the similarity in kilobase pairs (kbp) between the contigs obtained from the Canu genome assembly and the reference genome. It can be concluded that the cumulative length of the contigs closely matches that of the reference genome. This shows that the assembly is of high quality because there isn’t a big difference in the overall length of the contigs. There the assembly from Canu can be concluded as reliable.
+The cumulative length plot is a graphical representation used to visualize the cumulative length of DNA sequences or contigs in a genome assembly. This plot is commonly used in genomics and bioinformatics to assess the completeness and continuity of genome assemblies [5]. In the figure below the plot shows the similarity in kilobase pairs (kbp) between the contigs obtained from the Canu genome assembly and the reference genome. It can be concluded that the cumulative length of the contigs closely matches that of the reference genome. This shows that the assembly is of high quality because there isn’t a big difference in the overall length of the contigs. There the assembly from Canu can be concluded as reliable.
 
 ![](https://user-images.githubusercontent.com/65960805/239136477-76d351b7-48ba-4da8-b48a-bc9d97ff48a6.png)
 
@@ -338,3 +338,12 @@ overall, for the most part, my results and the paper's findings do have similar 
 ***
 
 # References 
+[1] https://journals.asm.org/doi/10.1128/aem.02091-17
+
+[2] Genome analysis Student Manual 2023.pdf
+
+[3] https://canu.readthedocs.io/en/latest/quick-start.html
+
+[4] https://quast.sourceforge.net/docs/manual.html
+
+[5] https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2694472/
