@@ -74,7 +74,8 @@ The cumulative length plot is a graphical representation used to visualize the c
 
 We can also double-check that by viewing the other plot, let's check The GC content plot.
 
-The GC content plot: is the total number of G and C nucleotides in the assembly, divided by the total length of the assembly [4]. As it can seen from the figure below that the contig is also aligned almost perfectly with the reference genome, therefore also agreeing with The cumulative length plot that the assembly from Canu can be concluded as reliable.
+_**The GC content plot:**_
+ is the total number of G and C nucleotides in the assembly, divided by the total length of the assembly [4]. As it can seen from the figure below that the contig is also aligned almost perfectly with the reference genome, therefore also agreeing with The cumulative length plot that the assembly from Canu can be concluded as reliable.
 
 
 ![](https://user-images.githubusercontent.com/65960805/239137193-c0bdb2fe-946a-4f2f-a2d5-e13f4bb16cc4.png)
