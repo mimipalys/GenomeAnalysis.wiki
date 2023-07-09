@@ -318,7 +318,7 @@ Based on the PCA plot I got, it can be observed that a distinct separation betwe
 
 ***
 
-# Discussion and conclusion
+# Discussion and Conclusion
 
 The assembly of the Leptospirillum ferriphilum type strain genome was successfully accomplished, aligning well with the available reference genome and evaluated. using Prokka, annotated the prokaryotic genomes and streamlined the annotation process, combined Structural and functional annotation tools, and provided valuable insights into the genetic elements within the assembled genome. Furthermore, we checked the quality of the preprocessed data before and after trimming, resulting in the trimming process has effectively enhanced the quality of the reads by eliminating a substantial amount of adapter content. We then proceeded to compare the ML-04 gene from NCBI and the gene obtained from genome assembly in ACT which shows that the synteny is seen between these two strains, which show more similarities than differences between the genes. Lastly, we mapped and sorted our gene files To facilitate the counting of mapped reads associated with genomic features using HTSeq. Then used Deferential Expression at the end to show different types of plots and applied analysis regarding the genes using PlotMA HeatMap, and PCA plot. When comparing the findings from Deferential Expression to the paper, we could see that we had mostly similar results to the findings in the paper.
 
