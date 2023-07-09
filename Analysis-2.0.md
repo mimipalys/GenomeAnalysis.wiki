@@ -70,7 +70,7 @@ _**The cumulative length plot:**_
 The cumulative length plot is a graphical representation used to visualize the cumulative length of DNA sequences or contigs in a genome assembly. This plot is commonly used in genomics and bioinformatics to assess the completeness and continuity of genome assemblies [5]. In the figure below the plot shows the similarity in kilobase pairs (kbp) between the contigs obtained from the Canu genome assembly and the reference genome. It can be concluded that the cumulative length of the contigs closely matches that of the reference genome. This shows that the assembly is of high quality because there isn’t a big difference in the overall length of the contigs. There the assembly from Canu can be concluded as reliable.
 
 ![](https://user-images.githubusercontent.com/65960805/239136477-76d351b7-48ba-4da8-b48a-bc9d97ff48a6.png)
-`**Figure.1. The cumulative length plot**`
+`Figure.1.1 The cumulative length plot`
 
 
 We can also double-check that by viewing the other plot, let's check The GC content plot.
@@ -80,7 +80,7 @@ _**The GC content plot:**_
 
 
 ![](https://user-images.githubusercontent.com/65960805/239137193-c0bdb2fe-946a-4f2f-a2d5-e13f4bb16cc4.png)
-`**Figure.2. The GC content plot**`
+`Figure.1.2 The GC content plot`
 
 
 I didn’t stop there with the evaluation I continued by also applying the MUMerplot for further analysis of the evaluation.
@@ -110,7 +110,7 @@ Basically, the code aligns the reference file to the input file and outputs it i
 The figure below shows the dot plot made from running mummerplot. The plot shows both the reference and the assembly. The blue represents the forward matches and the red represents the reverse matches. I was comparing my plot to some of my colleagues and found that my plot is different from some of my colleagues as in it was the opposite or reverse from theirs. The reason here it's because the way I compared my 2 genomes I put them in the opposite order then theirs hens the reverse plot. All in all, we can see from the plot has an almost perfect alignment looking at the forward matches. the MUMerplot analysis that we did agrees with our Quast analysis meaning that the assembly from Canu can be concluded as reliable.
 
 ![](https://user-images.githubusercontent.com/65960805/239138263-554be8b1-0b74-468f-a5c6-9c917a655908.png)
-
+`Figure.1.3 mummer dot plot`
 
 ## Annotation:
 ## Prokka
@@ -169,9 +169,11 @@ The Fast QC outputs several different files which includes HTML files. Heres are
 
 **_Forward Strand for ERR2036629_**
 ![](https://user-images.githubusercontent.com/65960805/239144716-7276dfb2-a511-4641-ad76-aa95f3e961b4.png)
+`Figure.2.1 Forward Strand for ERR2036629`
 
 **_Reverse Strand for ERR2036629_**
 ![](https://user-images.githubusercontent.com/65960805/239144714-566534f7-9f17-44dd-8eaf-d11510f5a56d.png)
+`Figure.2.2 Reverse Strand for ERR2036629`
 
 The graph shows the reads in the graph. you have the green, yellow, and red layers. It shows the reads from great quality to bad quality respectively.
 
@@ -214,9 +216,11 @@ Basically from here by applying Trimmomatic, It performed various trimming and q
 
 **_Forward Strand for ERR2036629_**
 ![](https://user-images.githubusercontent.com/65960805/239147359-c7359c50-f7f6-4fd7-88c2-3f5d70d1a93c.png)
+`Figure.2.3 Forward trimmed Strand for ERR2036629`
 
 **_Reverse Strand for ERR2036629_**
 ![](https://user-images.githubusercontent.com/65960805/239147355-ee17fe0c-4707-4a73-a481-3cd5fefb9062.png)
+`Figure.2.4 Reverse trimmed Strand for ERR2036629`
 
 By viewing and comparing the 2 figures, we can see that by removing a significant amount of adapter material during the trimming process, the readings' quality has been significantly improved. As a result, the reduced reads are accepted for use in further analytic operations.
 
@@ -253,6 +257,7 @@ Artemis Comparison Tool (ACT) is another visualisation tool specially designed f
 The figure below shows the Syntany graph that I constructed using ACT. The Synteny graph is the visual representation of gene order preservation and rearrangements in related genomes. Genes or genomic areas are represented as nodes in the network, and connections between them are called Synteny. It aids in understanding genome evolution and conservation by identifying conserved gene order, detecting rearrangements, and analysing evolutionary links [11]. Here in the figure the blue represents the Syntany strand and the red represents the reverse strand. And from that, we can see that there are more similarities than differences here because these organisms are very closely related. Of course, there are some inversions here but it’s to be expected for some regions to be different, but overall there are more similarities than differences.
 
 ![](https://user-images.githubusercontent.com/65960805/239149369-2596c16b-6a0b-448a-b32c-551997605fa7.png)
+`Figure.3 Syntany Graph`
 
 Again I’ve compared my results to my colleagues and found again differences in the sense that it was the opposite of theirs. Similar to the MUMerplot, I've put the order of my fasta file and the ML-04 file in the opposite order of theirs hence getting the opposite Synteny than theirs.
 
@@ -293,7 +298,7 @@ In genomics and bioinformatics, the differential expression of genes or characte
 For the plot that I got, as seen below, the blue dots represent a significant value if blue is under 0.05, and the grey represents the opposite. The dotes that are above the 0 line represent the continuous group. The dotes that are under the 0 line represent the bioleaching group. If the dotes are under the line then it's more expressed in bioleaching and if over more then it's more expressed in the continuous group.
 
 ![](https://user-images.githubusercontent.com/65960805/239162570-4d976482-d640-4fbb-9d45-4d140979de0d.png)
-
+`Figure.4.1 MA Plot`
 
 ### HeatMap
 A heatmap is a type of visualisation that shows the relative values of a matrix or dataset through colour coding. In data analysis, heatmaps are often employed, especially in the domains of genetics, bioinformatics, and data visualisation [15].
@@ -301,15 +306,15 @@ A heatmap is a type of visualisation that shows the relative values of a matrix 
 Here I created the Heatmap to show how gene expression is affected by the two conditions. The heatmap highlights the top 20 genes 10 with the most significant upregulation and 10 with the most significant downregulation. Gene names and functions were obtained from earlier annotations (Prokka). The data were transformed using the varianceStabilizingTransformation (VST) method for better visualization. on the right side of the heatmap there are the continuous groups and on the left side is the bioleaching group. the higher the heat scale is the more expressed is one of the 2 groups. Later on, I used the heat map to compare the .tsv file from Prokka to see if there are any significant features that I can find here.
 
 ![](https://user-images.githubusercontent.com/65960805/239162662-f60eae3d-4f2d-405a-a9b4-5d2e1217d8c7.png)
+`Figure.4.2 Heat Map`
 
-
-### PCA plot
+### PCA Plot
 A PCA plot is a way to simplify and visualize complex data. It helps us see patterns and relationships by reducing the data's dimensions while keeping the important information. Each point on the plot represents a data point, like a sample or an individual. The position of the points is determined by combining the original data in a way that captures the most significant differences. By looking at the plot, we can understand how the data points relate to each other and find groups or trends in the data. PCA plots are used in many areas, such as biology, genetics, finance, and image analysis, to gain insights from large and complex datasets [15][16].
 
 Based on the PCA plot I got, it can be observed that a distinct separation between the two conditions, bioleaching and continuous. The data points belonging to each condition form distinct clusters, indicating a clear differentiation between the two groups.
 
 ![](https://user-images.githubusercontent.com/65960805/239162716-7ee5ddd7-59ae-4f9c-b55c-f2c65c7b4bd6.png)
-
+`Figure.4.3 PCA Plot`
 
 ***
 
@@ -335,7 +340,7 @@ LAMINCKD_01845 -- Cbb3-type cytochrome c oxidase subunit CcoN1 -- Energy conserv
 When comparing the finding to the graph from the paper we can see that Chemotaxis and motility are more expressed in bioleaching in both my findings and the papers because it allows more efficient colonization to mineral surfaces than others. Also, the paper and the analysis agree that the Oxidative stress management is more represented in the continuous group than in bioleaching.
 
 ![](https://user-images.githubusercontent.com/36506640/239095152-9cd425c7-c853-4284-8d1d-db5cb77964b9.png)
-
+`Figure.5 Heat Map`
 
 overall, for the most part, my results and the paper's findings do have similar conclusions. I feel like in general the paper and the analysis agree that bioleaching cultures and the continuous group seem to have an equal expression in general. some adaptations are more expressed in the bioleaching group and some more in the continuous group.
 
