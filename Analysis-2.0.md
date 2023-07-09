@@ -70,6 +70,7 @@ _**The cumulative length plot:**_
 The cumulative length plot is a graphical representation used to visualize the cumulative length of DNA sequences or contigs in a genome assembly. This plot is commonly used in genomics and bioinformatics to assess the completeness and continuity of genome assemblies [5]. In the figure below the plot shows the similarity in kilobase pairs (kbp) between the contigs obtained from the Canu genome assembly and the reference genome. It can be concluded that the cumulative length of the contigs closely matches that of the reference genome. This shows that the assembly is of high quality because there isn’t a big difference in the overall length of the contigs. There the assembly from Canu can be concluded as reliable.
 
 ![](https://user-images.githubusercontent.com/65960805/239136477-76d351b7-48ba-4da8-b48a-bc9d97ff48a6.png)
+`**Figure.1. The cumulative length plot**`
 
 
 We can also double-check that by viewing the other plot, let's check The GC content plot.
@@ -79,6 +80,7 @@ _**The GC content plot:**_
 
 
 ![](https://user-images.githubusercontent.com/65960805/239137193-c0bdb2fe-946a-4f2f-a2d5-e13f4bb16cc4.png)
+`**Figure.2. The GC content plot**`
 
 
 I didn’t stop there with the evaluation I continued by also applying the MUMerplot for further analysis of the evaluation.
