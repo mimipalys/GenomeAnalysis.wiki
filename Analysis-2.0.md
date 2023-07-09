@@ -326,16 +326,16 @@ From the paper, utilizing PacBio single-molecule real-time (SMRT) long-read sequ
 
 when analysing the .tsv file from Prokka with the DESeq Heatmap, these are some noticeable finds:
 more expressed in continuous:-
-LAMINCKD_00196 -- Adenylylsulfate reductase subunit beta -- Energy conservation
-LAMINCKD_00197 -- Adenylylsulfate reductase subunit alpha -- Oxidative stress management
-LAMINCKD_00273 -- Diaminobutyrate--2-oxoglutarate transaminase -- Nitrogen fixation
-LAMINCKD_00274 -- L-ectoine synthase -- Oxidative stress management
-LAMINCKD_00406 -- Flagellum site-determining protein YlxH -- Chemotaxis and motility
-LAMINCKD_01758 -- Sulfite reductase [ferredoxin]-- Nitrogen fixation
+* LAMINCKD_00196 -- Adenylylsulfate reductase subunit beta -- Energy conservation
+* LAMINCKD_00197 -- Adenylylsulfate reductase subunit alpha -- Oxidative stress management
+* LAMINCKD_00273 -- Diaminobutyrate--2-oxoglutarate transaminase -- Nitrogen fixation
+* LAMINCKD_00274 -- L-ectoine synthase -- Oxidative stress management
+* LAMINCKD_00406 -- Flagellum site-determining protein YlxH -- Chemotaxis and motility
+* LAMINCKD_01758 -- Sulfite reductase [ferredoxin]-- Nitrogen fixation
 more expressed in Bioleaching:-
-LAMINCKD_00407 -- Flagellar biosynthesis protein FlhF -- Chemotaxis and motility
-LAMINCKD_00408 -- Flagellar biosynthesis protein FlhA -- Chemotaxis and motility
-LAMINCKD_01845 -- Cbb3-type cytochrome c oxidase subunit CcoN1 -- Energy conservation
+* LAMINCKD_00407 -- Flagellar biosynthesis protein FlhF -- Chemotaxis and motility
+* LAMINCKD_00408 -- Flagellar biosynthesis protein FlhA -- Chemotaxis and motility
+* LAMINCKD_01845 -- Cbb3-type cytochrome c oxidase subunit CcoN1 -- Energy conservation
 
 When comparing the finding to the graph from the paper we can see that Chemotaxis and motility are more expressed in bioleaching in both my findings and the papers because it allows more efficient colonization to mineral surfaces than others. Also, the paper and the analysis agree that the Oxidative stress management is more represented in the continuous group than in bioleaching.
 
