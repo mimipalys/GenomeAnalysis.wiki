@@ -324,7 +324,7 @@ The assembly of the Leptospirillum ferriphilum type strain genome was successful
 
 From the paper, utilizing PacBio single-molecule real-time (SMRT) long-read sequencing, researchers successfully assembled a circular chromosome and gained valuable insights into how L. ferriphilumT adapts to acidic, metal-rich environments found in sulfidic minerals. This knowledge has implications not only in natural surroundings but also in industrial applications. In addition, by sequencing RNA transcripts and identifying proteins, scientists were able to uncover the stress factors involved in chalcopyrite biomining and shed light on the resistance systems deployed by L. ferriphilumT.Further, Adaptations mentioned were: General genome data, Comparison with other Leptospirillum ferriphilum genomes, Energy conservation, Carbon dioxide fixation, Nitrogen fixation, pH homeostasis mechanisms, Metal resistance systems, Oxidative stress management, Chemotaxis and motility, Quorum sensing and c-di-GMP, Biofilm formation, and Biomining lifestyle [1].
 
-when analysing the .tsv file from Prokka with the DESeq Heatmap, these are some noticeable finds:
+when comparing the genes from the Heatmap and looking in the Prokka .tvs file, these are some noticeable finds:
 1. _more expressed in continuous:-_
 * LAMINCKD_00196 -- Adenylylsulfate reductase subunit beta -- Energy conservation
 * LAMINCKD_00197 -- Adenylylsulfate reductase subunit alpha -- Oxidative stress management
@@ -337,7 +337,7 @@ when analysing the .tsv file from Prokka with the DESeq Heatmap, these are some 
 * LAMINCKD_00408 -- Flagellar biosynthesis protein FlhA -- Chemotaxis and motility
 * LAMINCKD_01845 -- Cbb3-type cytochrome c oxidase subunit CcoN1 -- Energy conservation
 
-When comparing the finding to the graph from the paper we can see that Chemotaxis and motility are more expressed in bioleaching in both my findings and the papers because it allows more efficient colonization to mineral surfaces than others. Also, the paper and the analysis agree that the Oxidative stress management is more represented in the continuous group than in bioleaching.
+these are the results of the Heatmap and finding each gene function in the .tvs file, then finding the adapter that fits the most with the function. Some of the genes weren't mentioned because some functions didn't have an adapter that suited it or it would say hypothetical protein. When comparing the finding to the graph from the paper we can see that Chemotaxis and motility are more expressed in bioleaching in both my findings and the papers because it allows more efficient colonization to mineral surfaces than others. Also, the paper and the analysis agree that the Oxidative stress management is more represented in the continuous group than in bioleaching.
 
 ![](https://user-images.githubusercontent.com/36506640/239095152-9cd425c7-c853-4284-8d1d-db5cb77964b9.png)
 `Figure.5 Overview of differential expression in the paper`
