@@ -231,7 +231,7 @@ By viewing and comparing the 2 figures, we can see that by removing a significan
 The fourth phase is genome comparison. Here we compared the gene that I got from assembly to the gene that is most similar to it which is the ML-04 gene using blast and then viewing the file in Artemis for feather analysis.
 
 ## Blast:
-Blastn is part of BLAST a local alignment mechanism that enables you to compare two nucleotide sequences or a nucleotide query against a database. It can be used for the entire genome or just one gene. After that, we used the blastn technique to make pairwise alignments of each species against this database. And for our case as mentioned before we blasted our gene against the ML-04 gene [10].
+Blastn is part of BLAST a local alignment mechanism that enables you to compare two nucleotide sequences or a nucleotide query against a database. It can be used for the entire genome or just one gene. After that, we used the blastn technique to make pairwise alignments of each species against this database. And for our case as mentioned before we blasted our strain against the ML-04 strain [10].
 
 Here’s the [code](https://github.com/mimipalys/GenomeAnalysis/blob/main/code/blastn.sh) and the explanation of it:
 
