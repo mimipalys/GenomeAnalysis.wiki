@@ -342,7 +342,7 @@ When comparing the finding to the graph from the paper we can see that Chemotaxi
 ![](https://user-images.githubusercontent.com/36506640/239095152-9cd425c7-c853-4284-8d1d-db5cb77964b9.png)
 `Figure.5 Overview of differential expression in the paper`
 
-overall, for the most part, my results and the paper's findings do have similar conclusions. I feel like in general the paper and the analysis agree that bioleaching cultures and the continuous group seem to have an equal expression in general. some adaptations are more expressed in the bioleaching group and some more in the continuous group.
+overall, for the most part, my results and the paper's findings do have similar conclusions. I feel like in general the paper and the analysis agree that bioleaching cultures and the continuous group seem to have an equal expression in general. some adaptations are more expressed in the bioleaching group and some more in the continuous group. similarly when looking at the heat map analysis, where both groups are equally expressed but when looking at the genes from the heatmap in Prokka .tvs some adapters are more expressed in one group than the other and vice versa.
 
 
 ***
