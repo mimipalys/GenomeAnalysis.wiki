@@ -330,12 +330,12 @@ when comparing the genes from the Heatmap and looking in the Prokka .tvs file, t
 * LAMINCKD_00197 -- Adenylylsulfate reductase subunit alpha -- Oxidative stress management
 * LAMINCKD_00273 -- Diaminobutyrate--2-oxoglutarate transaminase -- Nitrogen fixation
 * LAMINCKD_00274 -- L-ectoine synthase -- Oxidative stress management
-* LAMINCKD_00406 -- Flagellum site-determining protein YlxH -- Chemotaxis and motility
 * LAMINCKD_01758 -- Sulfite reductase [ferredoxin]-- Nitrogen fixation
 2. _more expressed in Bioleaching:-_
+* LAMINCKD_00406 -- Flagellum site-determining protein YlxH -- Chemotaxis and motility
 * LAMINCKD_00407 -- Flagellar biosynthesis protein FlhF -- Chemotaxis and motility
 * LAMINCKD_00408 -- Flagellar biosynthesis protein FlhA -- Chemotaxis and motility
-* LAMINCKD_01845 -- Cbb3-type cytochrome c oxidase subunit CcoN1 -- Energy conservation
+* LAMINCKD_01845 -- Cbb3-type cytochrome c oxidase subunit CcoN1 -- Oxidative stress management
 
 These are the results of the Heatmap and finding each gene function in the .tvs file, then finding the adapter that fits the most with the function. Some of the genes weren't mentioned because some functions didn't have an adapter that suited it or it would say hypothetical protein. 
 
