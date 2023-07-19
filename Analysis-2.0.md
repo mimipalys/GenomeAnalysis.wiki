@@ -341,7 +341,7 @@ These are the results of the Heatmap and finding each gene function in the .tvs 
 
 When comparing the finding to the graph from the paper we can see that Chemotaxis and motility are more expressed in bioleaching in both my findings and the papers because it allows more efficient colonization to mineral surfaces than others. Also, the paper and the analysis agree that the Oxidative stress management is more represented in the continuous group than in bioleaching.
 
-In addition to this I decided to look at the heatmap with the raw .tvs file and I found the only other gene that wasn't mentioned and its the LAMINCKD_02318 gene in bioleaching group. this gene coralets the most to the Metal resistance systems. This adapter only occurred in the bioleaching for me and it was more expressed in bioleaching in the paper. As mentioned in the paper the The metal resistance gene is made up mostly of copper efflux systems which containis chalcopyrite (CuFeS2) [1].
+In addition to this I decided to look at the heatmap with the raw .tvs file and I found the only other gene that wasn't mentioned and its the LAMINCKD_02318 gene in bioleaching group. this gene coralets the most to the Metal resistance systems. This adapter only occurred in the bioleaching for me and it was more expressed in bioleaching in the paper. As mentioned in the paper the metal resistance gene is made up mostly of copper efflux systems which containis chalcopyrite (CuFeS2) [1].
 
 ![](https://user-images.githubusercontent.com/36506640/239095152-9cd425c7-c853-4284-8d1d-db5cb77964b9.png)
 `Figure.5 Overview of differential expression in the paper`
