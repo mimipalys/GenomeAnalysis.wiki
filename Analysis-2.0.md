@@ -107,7 +107,7 @@ The following is a breakdown of the code I used:
 
 Basically, the code aligns the reference file to the input file and outputs it in the directory given which includes the png file which we want to analyse.
 
-The figure below shows the dot plot made from running mummerplot. The plot shows both the reference and the assembly. The blue represents the forward matches and the red represents the reverse matches. I was comparing my plot to some of my colleagues and found that my plot is different from some of my colleagues as in my results was the opposite from from what they got. The reason here it's because the way I compared my 2 genomes I put them in the opposite order then theirs hens the reverse plot. in a sense I got an assembly of the reverse strand; where normally the red represents the forward matches and the blue represents the reverse matches. so its showing in my plot the reverse strand instead of the forward strand. All in all, we can see from the plot has an almost perfect alignment looking at the forward matches. the MUMerplot analysis that we did agrees with our Quast analysis meaning that the assembly from Canu can be concluded as reliable.
+The figure below shows the dot plot made from running mummerplot. The plot shows both the reference and the assembly. The blue represents the forward matches and the red represents the reverse matches. I was comparing my plot to some of my colleagues and found that my plot is different from some of my colleagues as in my results was the opposite from from what they got. The reason here it's because the way I compared my 2 genomes I put them in the opposite order then theirs hens the reverse plot. In a sense I got an assembly of the reverse strand; where normally the red represents the forward matches and the blue represents the reverse matches. so its showing in my plot the reverse strand instead of the forward strand. All in all, we can see from the plot has an almost perfect alignment looking at the forward matches. the MUMerplot analysis that we did agrees with our Quast analysis meaning that the assembly from Canu can be concluded as reliable.
 
 ![](https://user-images.githubusercontent.com/65960805/239138263-554be8b1-0b74-468f-a5c6-9c917a655908.png)
 `Figure.1.3 mummer dot plot`
@@ -228,7 +228,7 @@ By viewing and comparing the 2 figures, we can see that by removing a significan
 ***
 
 # Genome Comparison
-The fourth phase is genome comparison. Here we compared the gene that I got from assembly to the gene that is most similar to it which is the ML-04 gene using blast and then viewing the file in Artemis for feather analysis.
+The fourth phase is genome comparison. Here we compared the strain that I got from assembly to the strain that is most similar to it which is the ML-04 genome using blast and then viewing the file in Artemis for feather analysis.
 
 ## Blast:
 Blastn is part of BLAST a local alignment mechanism that enables you to compare two nucleotide sequences or a nucleotide query against a database. It can be used for the entire genome or just one gene. After that, we used the blastn technique to make pairwise alignments of each species against this database. And for our case as mentioned before we blasted our strain against the ML-04 strain [10].
@@ -337,9 +337,11 @@ when comparing the genes from the Heatmap and looking in the Prokka .tvs file, t
 * LAMINCKD_00408 -- Flagellar biosynthesis protein FlhA -- Chemotaxis and motility
 * LAMINCKD_01845 -- Cbb3-type cytochrome c oxidase subunit CcoN1 -- Energy conservation
 
-these are the results of the Heatmap and finding each gene function in the .tvs file, then finding the adapter that fits the most with the function. Some of the genes weren't mentioned because some functions didn't have an adapter that suited it or it would say hypothetical protein. When comparing the finding to the graph from the paper we can see that Chemotaxis and motility are more expressed in bioleaching in both my findings and the papers because it allows more efficient colonization to mineral surfaces than others. Also, the paper and the analysis agree that the Oxidative stress management is more represented in the continuous group than in bioleaching.
+These are the results of the Heatmap and finding each gene function in the .tvs file, then finding the adapter that fits the most with the function. Some of the genes weren't mentioned because some functions didn't have an adapter that suited it or it would say hypothetical protein. 
 
-in addition to this I decided to look at the heatmap with the raw .tvs file and I found the only other gene that wasn't mentioned and its the LAMINCKD_02318 gene in bioleaching group. this gene coralets the most to the Metal resistance systems. This adapter only occurred in the bioleaching for me and it was more expressed in bioleaching in the paper. As mentioned in the paper the The metal resistance gene is made up mostly of copper efflux systems which containis chalcopyrite (CuFeS2) [1].
+When comparing the finding to the graph from the paper we can see that Chemotaxis and motility are more expressed in bioleaching in both my findings and the papers because it allows more efficient colonization to mineral surfaces than others. Also, the paper and the analysis agree that the Oxidative stress management is more represented in the continuous group than in bioleaching.
+
+In addition to this I decided to look at the heatmap with the raw .tvs file and I found the only other gene that wasn't mentioned and its the LAMINCKD_02318 gene in bioleaching group. this gene coralets the most to the Metal resistance systems. This adapter only occurred in the bioleaching for me and it was more expressed in bioleaching in the paper. As mentioned in the paper the The metal resistance gene is made up mostly of copper efflux systems which containis chalcopyrite (CuFeS2) [1].
 
 ![](https://user-images.githubusercontent.com/36506640/239095152-9cd425c7-c853-4284-8d1d-db5cb77964b9.png)
 `Figure.5 Overview of differential expression in the paper`
