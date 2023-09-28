@@ -1,4 +1,4 @@
-Welcome to the GenomeAnalysis wiki!
+Welcome to the **PROJECT 2** GenomeAnalysis wiki!
 
 here i'll be talking about my analysis for the mineral eating bacteria in analysis and project plan. the project is based on a paper, linked in the analysis reference.
 
