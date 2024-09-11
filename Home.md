@@ -6,4 +6,3 @@ project plan consists of me laying out how will I approach my project and analys
 
 analysis all display the methods and results of my study
 
-(final grade 3, this is for the bare minimum)
